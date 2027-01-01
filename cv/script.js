@@ -30,7 +30,6 @@ const spanish = {
   distributionTitle: "Transformación del Centro de Distribución", d1: "25M USD en oportunidad de ingresos anuales", d2: "Incrementó la productividad en un 39-66%", d3: "Mejoró la tasa de reabastecimiento diario del 74% al 85%.", d4: "Eliminó restricciones de espacio en almacén mediante el rediseño de procesos",
   posTitle: "Plataforma de Punto de Venta (POS) Empresarial", pos1: "Despliegue en 250 tiendas", pos2: "200+ Requerimientos atendidos, 4 módulos, 25 submódulos e integraciones.", pos3: "Se desempeñó como Analista de Negocios, Product Owner y Líder de Pruebas de Aceptación de Usuario (UAT).",
   royalRole: "CEO, Fundador.", royalP: "Fundó y operó una empresa de diseño gráfico y producción de material publicitario. Responsable de ventas, operaciones, gestión financiera y liderazgo de equipos.", r1: "Entregó 900+ proyectos comerciales (duración promedio por proyecto: 10 días)", r2: "Gestionó un equipo de 7 empleados y contratistas", r3: "Atendió a clientes corporativos y pequeñas empresas en múltiples industrias",
-  snugRole: "Operador General de Producción", technicianRole: "Técnico de Sistemas", freelance: "Independiente / Freelance", technicianP: "Mantenimiento de Hardware: Realizó pruebas diagnósticas, reparaciones y actualizaciones de componentes (RAM, SSD, fuentes de alimentación) para computadoras de escritorio y portátiles. Configuración de Software: Instaló y optimizó sistemas operativos, controladores y suites de software empresarial..", axtelRole: "Asesor Telefónico SAT", axtelP: "Atendió llamadas entrantes, realizó encuestas, brindó asistencia a contribuyentes e identificó necesidades para canalizar a cada persona al departamento correspondiente.",
   skillsLabel: "05 / HABILIDADES", skillsTitle: "Especialización y tecnología", skill1title: "Liderazgo y operaciones", skill2title: "Metodologías", skill3title: "Automatización, IA, analítica y datos", skill4title: "Sistemas empresariales", skill5title: "Proyectos y colaboración", skill6title: "Diseño de procesos y UX",
   s1: "Gestión de operaciones", s2: "Liderazgo interfuncional", s3: "Gestión de proyectos", s4: "Coordinación de equipos", s5: "Optimización de procesos", s6: "Excelencia operativa", s7: "Seguimiento de KPIs", s8: "Gestión de interesados", s9: "Transformación de negocios", s10: "Toma de decisiones basada en datos", s11: "Comunicación ejecutiva", s12: "Gestión de riesgos", s13: "Presupuestos", m1: "Reingeniería de procesos de negocio", m2: "Gestión del cambio", m3: "Planeación estratégica", a1: "Excel avanzado", e1: "Aplicaciones personalizadas",
   educationLabel: "06 / EDUCACIÓN", educationTitle: "Educación y certificaciones", education: "Educación", degree1: "Licenciatura en Economía", degree1detail: "2010–2017 · Universidad Autónoma de Sinaloa", degree2: "Técnico en Sistemas", degree2detail: "2005–2008 · Centro de Bachillerato Tecnológico Industrial y de Servicios No. 224", degree3: "Inglés B2 Intermedio Alto", certifications: "Certificaciones y programas",
@@ -47,25 +46,17 @@ const timelineItems = [...document.querySelectorAll("#experience .timeline-item"
 const jobMeta = {
   en: [
     { company: "GRUPO STI | Full-time", date: "09/2026 – Present", remote: "Mexico | Remote" },
-    { company: "Jorge Pardo C | Freelance", date: "01/2019 – Present", remote: "Sinaloa, Mexico | Remote" },
+    { company: "Jorge Pardo C", date: "01/2019 – Present", remote: "Sinaloa, Mexico | Remote" },
     { company: "MAXPOT SA de CV", date: "10/2019 – 04/2026", remote: "60% Remote work" },
-    { company: "Royal Print", date: "10/2012 – 01/2020" },
-    { company: "Snug Harbor Seafoods | Kenai, AK, USA", date: "06/2011 – 08/2011" },
-    { company: "Freelancer", date: "08/2008 – 09/2010" }
+    { company: "Royal Print", date: "10/2012 – 01/2020" }
   ],
   es: [
     { company: "GRUPO STI | 09/2026 - Actualidad | Tiempo completo | México | Remoto" },
-    { company: "Jorge Pardo C | Freelance | 01/2019 - Actualidad | Sinaloa, México | Remoto" },
+    { company: "Jorge Pardo C | 01/2019 - Actualidad | Sinaloa, México | Remoto" },
     { company: "MAXPOT SA de CV | 10/2019 - 04/2026 | 60% Trabajo remoto" },
-    { company: "Royal Print | 10/2012 - 01/2020" },
-    { company: "Snug Harbor Seafoods | 06/2011 - 08/2011 | Kenai, AK, EE. UU." },
-    { company: "Independiente / Freelance | 08/2008 - 09/2010" }
+    { company: "Royal Print | 10/2012 - 01/2020" }
   ]
 };
-const snugDescription = document.createElement("p");
-snugDescription.textContent = "Operó como parte de un equipo de producción de alto volumen en Snug Harbour Seafoods. Responsable de diversas tareas manuales, incluyendo el lavado, el corte y el empaque preciso de productos de salmón.";
-snugDescription.hidden = true;
-timelineItems[4].querySelector(".timeline-content").append(snugDescription);
 
 function setLanguage(language) {
   const content = language === "es" ? spanish : englishContent;
@@ -88,7 +79,6 @@ function setLanguage(language) {
     if (job.remote) item.querySelector(".muted").textContent = job.remote;
   });
   timelineItems.slice(0, 3).forEach((item) => { item.querySelector(".muted").hidden = language === "es"; });
-  snugDescription.hidden = language !== "es";
   localStorage.setItem("cv-language", language);
 }
 
