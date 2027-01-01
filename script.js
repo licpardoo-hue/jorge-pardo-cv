@@ -17,6 +17,11 @@ const spanish = {
   metric1: "Proyectos de transformación empresarial", metric2: "Impacto de valor de negocio", metric3: "Usuarios finales impactados",
   metric4: "Procesos y sistemas de gestión estandarizados", metric5: "Soluciones de software empresarial desde cero", metric6: "Soluciones RPA implementadas",
   experienceLabel: "04 / EXPERIENCIA", experienceTitle: "Experiencia profesional",
+  deliveryRole: "Project Delivery Manager", deliveryP1: "Responsable de liderar la entrega de proyectos de tecnología de principio a fin.",
+  coachRole: "Business Coach",
+  coachP1: "Como economista, me especialicé en microeconomía y en el análisis del funcionamiento de las empresas. He acompañado a gerentes y emprendedores en el desarrollo de sus habilidades de gestión y liderazgo.",
+  coachP2: "Muchos profesionales y emprendedores asumen roles de liderazgo sin contar con todas las bases necesarias. Mi trabajo consiste en identificar esas brechas y ayudarles a fortalecerlas para profesionalizar y sistematizar su forma de trabajar.",
+  coachP3: "Como business coach, ayudo a las personas a alcanzar sus objetivos con una visión integral y estratégica. Las acompaño en la toma de decisiones y en la gestión de sus finanzas, ventas, procesos, equipos y proyectos.",
   maxpotRole: "Director de Operaciones, Cofundador.", maxpotRemote: "60% Trabajo remoto",
   maxpotP1: "Lideró iniciativas de transformación digital y operaciones en organizaciones de retail, logística, servicios financieros, alimentos y bebidas en áreas como centros de distribución, administración de inventarios, compras, ventas, planeación, producción, recursos humanos y contabilidad.",
   maxpotP2: "Dirigió proyectos multidisciplinarios de principio a fin en entornos ágiles, transformando desafíos empresariales complejos en planes de ejecución accionables, coordinando equipos multidisciplinarios, mitigando riesgos operativos y asegurando una entrega exitosa con impacto financiero medible.",
@@ -41,12 +46,16 @@ const languageMeta = {
 const timelineItems = [...document.querySelectorAll("#experience .timeline-item")];
 const jobMeta = {
   en: [
+    { company: "GRUPO STI | Full-time", date: "09/2026 – Present", remote: "Mexico | Remote" },
+    { company: "Jorge Pardo C | Freelance", date: "01/2019 – Present", remote: "Sinaloa, Mexico | Remote" },
     { company: "MAXPOT SA de CV", date: "10/2019 – 04/2026", remote: "60% Remote work" },
     { company: "Royal Print", date: "10/2012 – 01/2020" },
     { company: "Snug Harbor Seafoods | Kenai, AK, USA", date: "06/2011 – 08/2011" },
     { company: "Freelancer", date: "08/2008 – 09/2010" }
   ],
   es: [
+    { company: "GRUPO STI | 09/2026 - Actualidad | Tiempo completo | México | Remoto" },
+    { company: "Jorge Pardo C | Freelance | 01/2019 - Actualidad | Sinaloa, México | Remoto" },
     { company: "MAXPOT SA de CV | 10/2019 - 04/2026 | 60% Trabajo remoto" },
     { company: "Royal Print | 10/2012 - 01/2020" },
     { company: "Snug Harbor Seafoods | 06/2011 - 08/2011 | Kenai, AK, EE. UU." },
@@ -56,7 +65,7 @@ const jobMeta = {
 const snugDescription = document.createElement("p");
 snugDescription.textContent = "Operó como parte de un equipo de producción de alto volumen en Snug Harbour Seafoods. Responsable de diversas tareas manuales, incluyendo el lavado, el corte y el empaque preciso de productos de salmón.";
 snugDescription.hidden = true;
-timelineItems[2].querySelector(".timeline-content").append(snugDescription);
+timelineItems[4].querySelector(".timeline-content").append(snugDescription);
 
 function setLanguage(language) {
   const content = language === "es" ? spanish : englishContent;
@@ -78,7 +87,7 @@ function setLanguage(language) {
     if (job.date) date.textContent = job.date;
     if (job.remote) item.querySelector(".muted").textContent = job.remote;
   });
-  timelineItems[0].querySelector(".muted").hidden = language === "es";
+  timelineItems.slice(0, 3).forEach((item) => { item.querySelector(".muted").hidden = language === "es"; });
   snugDescription.hidden = language !== "es";
   localStorage.setItem("cv-language", language);
 }
